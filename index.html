@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AZK2HAB3 Teknik Digital hands-on slides for a JK flip-flop and a 4-bit synchronous counter.">
+<title>Teknik Digital · AZK2HAB3 hands-on lab</title>
+<link rel="stylesheet" href="styles.css">
+<script src="deck.js" defer></script>
+</head>
+<body>
+<div class="deck">
+  <aside class="sidebar">
+    <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M6 24h7V12h10v12h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Teknik Digital<small>AZK2HAB3</small></span></a>
+    <details class="mobile-index"><summary>Slides</summary></details>
+    <nav class="index" aria-label="Slide index">
+      <a href="#start">Session overview</a>
+      <p>Task 1</p>
+      <a href="#jk-stage-1">Build two D latches</a>
+      <a href="#d-latch">Watch the D-latch demo</a>
+      <a href="#jk-button-clock">Build the button clock</a>
+      <a href="#master-slave">Link master and slave</a>
+      <a href="#jk-solution">Complete the JK</a>
+      <a href="#jk-demo">Watch the JK demo</a>
+      <a href="#jk-bom">JK parts list</a>
+      <p>Task 2</p>
+      <a href="#counter">Add one and store it</a>
+      <a href="#counter-demo">Watch the counter demo</a>
+      <a href="#counter-solution">Counter wiring</a>
+      <a href="#chip-selection">Choose compatible chips</a>
+      <a href="#counter-bom">Counter parts list</a>
+      <a href="#clocking">Debug the clock</a>
+      <a href="#bench-check">Bench checks</a>
+    </nav>
+    <div class="sidebar-bottom"><span>Hands-on session</span><kbd>←</kbd><kbd>→</kbd></div>
+  </aside>
+
+  <main id="slides">
+    <section class="slide cover" id="start" aria-labelledby="start-title">
+      <div class="cover-copy">
+        <p class="eyebrow">AZK2HAB3 · Hands-on session</p>
+        <h1 id="start-title">From one bit to a <em>4-bit counter.</em></h1>
+        <p class="lead">Build a master–slave JK flip-flop, then build a synchronous counter with a register and a 4-bit full adder.</p>
+        <div class="actions"><a class="button primary" href="#jk-stage-1">Start Task 1</a><a class="button secondary" href="#counter">Go to Task 2</a></div>
+      </div>
+      <div class="cover-visual">
+        <div class="cover-trace" aria-hidden="true"><svg viewBox="0 0 420 180" preserveAspectRatio="none"><path d="M0 123h52V60h65v63h63V60h65v63h63V60h65v63h47" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+        <a class="cover-card" href="#jk-solution"><div class="cover-card-text"><span>Task 1</span><strong>JK flip-flop</strong></div><img src="assets/jk-final.png" alt="Pin-numbered master–slave JK schematic"></a>
+        <a class="cover-card" href="#counter-solution"><div class="cover-card-text"><span>Task 2</span><strong>4-bit counter</strong></div><img src="assets/counter-prototype.png" alt="Counter schematic with an adder, two register chips, and LEDs"></a>
+      </div>
+    </section>
+
+    <section class="slide" id="jk-stage-1" aria-labelledby="stage-1-title">
+      <p class="eyebrow">Task 1 · Stage 1</p><h2 id="stage-1-title">Build two independent D latches</h2>
+      <div class="split diagram-split">
+        <a class="schematic" href="assets/jk-stage-1.png" target="_blank" rel="noopener"><img src="assets/jk-stage-1.png" alt="Stage 1 wiring diagram showing two separate 74HC00 D latches, four slide switches, and U5 providing the inverted D signals"><span>Open full-size Stage 1 diagram</span></a>
+        <div><ol class="steps">
+          <li>Build <strong>U1</strong> with its own <strong>D1</strong> and <strong>E1</strong> switches. Build <strong>U2</strong> with separate <strong>D2</strong> and <strong>E2</strong> switches.</li>
+          <li>Use U5 pins <strong>1 → 2</strong> to generate D1′ and pins <strong>3 → 4</strong> for D2′. Power all three ICs from the same 5 V and GND rails.</li>
+          <li>Check each Q at pin 8. With E high, Q follows its own D. With E low, Q holds while you move D.</li>
+        </ol><p class="note">Keep the latches independent during this test. Stage 2 replaces the enable switches with the two clock phases.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="d-latch" aria-labelledby="latch-title">
+      <p class="eyebrow">Task 1 · Stage 1 demo</p><h2 id="latch-title">Test both latches on their own</h2>
+      <div class="media-grid">
+        <div class="video-frame portrait">
+          <video controls playsinline preload="none" poster="assets/latch-poster.jpg" aria-label="Narrated breadboard D-latch demo" data-fallback="assets/d-latch-narrated.mp4" src="https://www.dropbox.com/scl/fi/1opeysl7clk10nckt1b0a/D_Latch_Narrated.mp4?rlkey=xyjipnrgbjywlmh0v9jms7hap&amp;st=vjftla4n&amp;raw=1"></video>
+          <div class="video-links"><a href="https://www.dropbox.com/scl/fi/1opeysl7clk10nckt1b0a/D_Latch_Narrated.mp4?rlkey=xyjipnrgbjywlmh0v9jms7hap&amp;st=vjftla4n&amp;dl=0" target="_blank" rel="noopener">Open in Dropbox</a><a href="assets/d-latch-narrated.mp4">Watch the local copy</a></div>
+        </div>
+        <div class="media-copy">
+          <p class="lead">The upper switch is <strong>D</strong> and the lower switch is <strong>Enable</strong>. The upper LED shows <strong>Q</strong> and the lower LED shows <strong>Q′</strong>.</p>
+          <div class="state-row"><span>E = 1</span><p>Flip D. Q follows the input.</p></div>
+          <div class="state-row"><span>E = 0</span><p>Flip D again. Q holds its last value.</p></div>
+          <a class="button secondary" href="assets/d-latches.png" target="_blank" rel="noopener">Open the two-latch wiring diagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="jk-button-clock" aria-labelledby="button-clock-title">
+      <p class="eyebrow">Task 1 · Pushbutton clock</p><h2 id="button-clock-title">From switch bounce to a clean edge</h2>
+      <a class="schematic clock-schematic" href="assets/jk-button-clock.svg" target="_blank" rel="noopener"><img src="assets/jk-button-clock.svg" alt="Button and low-pass RC network generate a slow-rising voltage at N. Schmitt inverter U5 pins 11 and 10 generate CLK. U5 pins 5 and 6 generate complementary CLK prime. Timing traces show all four signals."><span>Open full-size circuit and timing diagram</span></a>
+      <div class="split equal clock-explanation">
+        <div><h3>Button and low-pass RC</h3><p>Pressing the button quickly pulls N low. On release, N rises slowly through the 47 kΩ pull-up. The 100 nF capacitor reduces the effect of brief contact bounces.</p></div>
+        <div><h3>Schmitt trigger and complementary clock</h3><p>The first inverter turns the slow input into a sharp, inverted edge. <strong>CLK rises on press</strong>. The second inverter makes <strong>CLK′</strong> for the master, with a small propagation delay.</p></div>
+      </div>
+      <p class="note">The drawing shows the expected waveform. Verify one clean rising edge per press at the receiving latch. <a href="https://www.ti.com/lit/ab/scea094/scea094.pdf">TI switch-debounce reference</a></p>
+    </section>
+
+    <section class="slide" id="master-slave" aria-labelledby="ms-title">
+      <p class="eyebrow">Task 1 · Stage 2 D flip-flop checkpoint</p><h2 id="ms-title">Link the master and slave</h2>
+      <p class="lead">Keep the D1 switch for this test. Replace the slave’s D switch with <strong>Qm</strong>, and use complementary latch enables.</p>
+      <div class="split">
+        <div>
+          <table><thead><tr><th>Signal</th><th>Jumper</th></tr></thead><tbody>
+          <tr><td>CLK</td><td>U5 p10 to U5 p5 and U2 p2</td></tr><tr><td>CLK′</td><td>U5 p6 to U1 p2</td></tr><tr><td>Qm</td><td>U1 p8 to U2 p1 and U5 p3</td></tr><tr><td>Inverted Qm</td><td>U5 p4 to U2 p5</td></tr>
+          </tbody></table>
+          <p class="note">With power off, remove the E1, E2 and D2 switch leads and the temporary GND ties at U5 p5 and p11. Keep each latch’s p2–p4 jumper.</p>
+        </div>
+        <div class="panel">
+          <h3>Test before adding J and K</h3><ol class="steps"><li>With the button released, flip D1. The master follows and the slave holds.</li><li>Press the clock button. The slave copies the stored bit.</li><li>While holding the button, flip D1 again. The slave should hold until the next press.</li></ol>
+          <p>See the <a href="#jk-button-clock">pushbutton clock diagram</a> for U5 p11, p10, p5, and p6.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="jk-solution" aria-labelledby="jk-title">
+      <p class="eyebrow">Task 1 · Stage 2 JK wiring solution</p><h2 id="jk-title">Add the J/K feedback</h2>
+      <div class="split diagram-split">
+        <a class="schematic" href="assets/jk-final.png" target="_blank" rel="noopener"><img src="assets/jk-final.png" loading="lazy" alt="Complete JK flip-flop wiring with U5 pin 5 receiving CLK and pin 6 supplying CLK prime"><span>Open full-size JK schematic</span></a>
+        <div>
+          <p class="equation">D = JQ′ + K′Q</p>
+          <p>Remove the temporary D1 lead. U3 (74HC08) forms the two products, and U4 (74HC32) combines them. Feed U4 p3 to U1 p1 and U5 p1.</p>
+          <p>Remove the temporary GND tie at U5 p9. Use p9 for K and p8 for K′. Take Q and Q′ feedback from the slave, U2.</p>
+          <table><thead><tr><th>J</th><th>K</th><th>On rising CLK</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Hold</td></tr><tr><td>0</td><td>1</td><td>Reset</td></tr><tr><td>1</td><td>0</td><td>Set</td></tr><tr><td>1</td><td>1</td><td>Toggle</td></tr></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="jk-demo" aria-labelledby="jk-demo-title">
+      <p class="eyebrow">Task 1 · Demo</p><h2 id="jk-demo-title">One toggle per press</h2>
+      <div class="media-grid">
+        <div class="video-frame"><video controls playsinline preload="none" aria-label="JK flip-flop breadboard demonstration" src="https://www.dropbox.com/scl/fi/p7sggl4kjgs5ksdu6j03x/JK-FLIP-FLOP.mp4?rlkey=1c3ucj2rosgulwsfdf10hmowg&amp;st=b2h7y3n0&amp;raw=1"></video><div class="video-links"><a href="https://www.dropbox.com/scl/fi/p7sggl4kjgs5ksdu6j03x/JK-FLIP-FLOP.mp4?rlkey=1c3ucj2rosgulwsfdf10hmowg&amp;st=b2h7y3n0&amp;dl=0" target="_blank" rel="noopener">Open in Dropbox</a></div></div>
+        <div class="media-copy"><p class="lead">Watch the slave Q and Q′ LEDs swap when the JK is in toggle mode.</p><ol class="steps"><li>Set J = 0, K = 1 and press once to initialize Q to 0.</li><li>Set J = K = 1 and press several times.</li><li>Check that Q changes on each press and holds on release.</li></ol></div>
+      </div>
+    </section>
+
+    <section class="slide" id="jk-bom" aria-labelledby="jk-bom-title">
+      <p class="eyebrow">Task 1 · BOM</p><h2 id="jk-bom-title">Parts for the JK build</h2>
+      <div class="split">
+        <table><thead><tr><th>Qty</th><th>Part</th><th>Role</th></tr></thead><tbody>
+          <tr><td>2</td><td>74HC00</td><td>Master and slave</td></tr><tr><td>1 each</td><td>74HC08, 74HC32, 74HC14</td><td>AND, OR, inversion and debounce</td></tr><tr><td>4</td><td>SPDT slide switches</td><td>Two D and two E switches for the latch stage. Reuse two for J and K.</td></tr><tr><td>1</td><td>Normally open pushbutton</td><td>Clock</td></tr><tr><td>6</td><td>100 nF capacitors</td><td>One per chip and one for debounce</td></tr><tr><td>1 each</td><td>47 kΩ, 10 µF</td><td>Clock pull-up and rail capacitor</td></tr><tr><td>2–4 pairs</td><td>LED and 1 kΩ resistor</td><td>One Q indicator per latch, optional Q′ indicators</td></tr>
+        </tbody></table>
+        <div class="panel"><h3>Breadboard setup</h3><p>Use a regulated 5 V supply, an 830-point breadboard, and jumper wires. On each JK chip, wire pin 14 to +5 V and pin 7 to GND, with a 100 nF capacitor across them.</p><div class="actions"><a class="button secondary" href="assets/jk-full-reference.webp" target="_blank" rel="noopener">Wiring reference sheet</a><a class="button secondary" href="assets/jk-build-guide.pdf" target="_blank" rel="noopener">Assembly slides (PDF)</a></div><p class="note">Use the final schematic here for U5 pin assignments. The PDF shows a different inverter assignment.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="counter" aria-labelledby="counter-title">
+      <p class="eyebrow">Task 2 · Architecture</p><h2 id="counter-title">Add one and store it</h2>
+      <p class="lead">The adder continuously computes the next count. A rising clock edge stores that result in the four D flip-flops.</p>
+      <div class="counter-demo">
+        <div><span>Register Q3–Q0</span><output id="count-bits" aria-live="polite">0000</output><small id="count-decimal">0 decimal</small></div>
+        <div><span>Adder sum waiting at D</span><output id="sum-bits">0001</output><small>Q + 1, modulo 16</small></div>
+        <div class="actions"><button class="button primary" id="counter-tick">Clock pulse</button><button class="button secondary" id="counter-reset">Reset</button></div>
+      </div>
+      <div class="split equal"><div class="panel"><h3>Feed back the current count</h3><p>Q3–Q0 go back to the adder’s A inputs. The four sum outputs return to the register D inputs.</p></div><div class="panel"><h3>Put the +1 in one place</h3><p>Use <strong>B = 0001 and CIN = 0</strong>, or <strong>B = 0000 and CIN = 1</strong>. Both yield Q + 1. When Q = 1111, the next stored value is 0000.</p></div></div>
+    </section>
+
+    <section class="slide" id="counter-demo" aria-labelledby="counter-demo-title">
+      <p class="eyebrow">Task 2 · Demo</p><h2 id="counter-demo-title">Read the count on four LEDs</h2>
+      <div class="media-grid">
+        <div class="video-frame"><video controls playsinline preload="none" aria-label="Four-bit synchronous counter breadboard demonstration" src="https://www.dropbox.com/scl/fi/nfgxy7tx8wgqtx1nnmg6t/COUNTER.mp4?rlkey=fqo8ha6d9roulryqco7dn5mdg&amp;st=ee2xqmbl&amp;raw=1"></video><div class="video-links"><a href="https://www.dropbox.com/scl/fi/nfgxy7tx8wgqtx1nnmg6t/COUNTER.mp4?rlkey=fqo8ha6d9roulryqco7dn5mdg&amp;st=ee2xqmbl&amp;dl=0" target="_blank" rel="noopener">Open in Dropbox</a></div></div>
+        <div class="media-copy"><p class="lead">Read the LEDs in the order <strong>Q3 Q2 Q1 Q0</strong>, with Q3 as the most significant bit.</p><p class="sample-count">0000 · 0001 · 0010 · 0011</p><p>Reset to zero first. With the Uno clock used in the bench test, the register advances once every two seconds.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="counter-solution" aria-labelledby="counter-wiring-title">
+      <p class="eyebrow">Task 2 · Wiring solutions</p><h2 id="counter-wiring-title">Match the diagram to your chips</h2>
+      <div class="split equal">
+        <article><h3>Bench prototype · LS283 + two HC74s</h3><a class="schematic" href="assets/counter-prototype.png" target="_blank" rel="noopener"><img src="assets/counter-prototype.png" loading="lazy" alt="LS283 and two HC74s, with four pull-ups and separate output LEDs"><span>Open full-size prototype schematic</span></a><p>The drawing uses B = 0000 and CIN = 1. It shows the JK clock connection. For the Uno test, disconnect that wire and drive the same CLK net from D8.</p></article>
+        <article><h3>Two-chip build · HC283 + HC175</h3><a class="schematic" href="assets/counter-quad-wiring.png" target="_blank" rel="noopener"><img src="assets/counter-quad-wiring.png" loading="lazy" alt="Pin-to-pin wiring table for 74HC283 and 74HC175"><span>Open full-size wiring table</span></a><p>This build uses B = 0001 and CIN = 0. The 175 has a shared clock on p9 and active-low reset on p1.</p><a class="button secondary" href="assets/counter-build-guide.pdf" target="_blank" rel="noopener">Counter pinouts and assembly (PDF)</a></article>
+      </div>
+    </section>
+
+    <section class="slide" id="chip-selection" aria-labelledby="chip-title">
+      <p class="eyebrow">Task 2 · Chip selection</p><h2 id="chip-title">Will a HIGH read as HIGH?</h2>
+      <p class="lead">Check the adder’s guaranteed output against the register’s required input at 5 V.</p>
+      <div class="split">
+        <div><table><thead><tr><th>Family</th><th>Input LOW</th><th>Input HIGH</th></tr></thead><tbody><tr><td>74LS · TTL</td><td>≤ 0.8 V</td><td>≥ 2.0 V</td></tr><tr><td>74HC · CMOS</td><td>≤ 1.5 V*</td><td>≥ 3.5 V*</td></tr><tr><td>74HCT · TTL inputs</td><td>≤ 0.8 V</td><td>≥ 2.0 V</td></tr></tbody></table>
+        <p class="note">*Approximate HC limits at 5 V. Check the exact device datasheet. Between LOW and HIGH limits, the input’s interpretation is unspecified.</p>
+        <p>The LS283 guarantees a HIGH of at least 2.7 V under rated conditions. That meets the HCT input threshold. HC and HCT both use CMOS outputs.</p></div>
+        <div class="panel"><h3>Direct connections</h3><ul class="list"><li>HC283 → HC175 or two HC74s</li><li>LS283 → HCT175 or two HCT74s</li></ul><h3>Mixed LS → HC prototype</h3><p>The four 4.7 kΩ pull-ups are a bench workaround. Check the HIGH and LOW at the actual D pins. Use a rising-edge D flip-flop for the feedback register.</p><div class="reference-links"><a href="https://www.ti.com/lit/ds/symlink/sn74ls283.pdf">LS283 datasheet</a><a href="https://assets.nexperia.com/documents/data-sheet/74HC_HCT175.pdf">HC/HCT175 datasheet</a></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="counter-bom" aria-labelledby="counter-bom-title">
+      <p class="eyebrow">Task 2 · BOM</p><h2 id="counter-bom-title">Parts for the two-chip counter</h2>
+      <div class="split">
+        <table><thead><tr><th>Qty</th><th>Part</th><th>Role</th></tr></thead><tbody>
+          <tr><td>1 each</td><td>74HC283, 74HC175</td><td>4-bit adder and register</td></tr><tr><td>4 pairs</td><td>LED and 1 kΩ resistor</td><td>Count bits. A fifth pair can show carry-out.</td></tr><tr><td>1 each</td><td>Pushbutton, 10 kΩ</td><td>Active-low reset and its pull-up</td></tr><tr><td>2</td><td>100 nF capacitors</td><td>Decoupling at the adder and register</td></tr><tr><td>1</td><td>5 V Uno or separate clock circuit</td><td>One shared clock for all four bits</td></tr>
+        </tbody></table>
+        <div class="panel"><h3>Using a button clock?</h3><p>Add a 74HC14, a pushbutton, a 47 kΩ pull-up, and two more 100 nF capacitors (one for the RC input and one for chip decoupling).</p><h3>Using the prototype schematic?</h3><p>Use the LS283, two HC74s, three chip decoupling capacitors, and four 4.7 kΩ sum pull-ups shown in that diagram.</p><p class="note">Both builds use a 5 V supply, breadboard, jumper wires, and a shared ground with the clock source.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="clocking" aria-labelledby="clocking-title">
+      <p class="eyebrow">Bench troubleshooting</p><h2 id="clocking-title">Check the edge where it arrives</h2>
+      <div class="split equal">
+        <div><p class="lead">The JK worked on its own. The counter miscounted when the clock was shared across boards, then counted reliably with the Uno.</p><ol class="steps"><li><strong>Isolate.</strong> Disconnect the clock driver before tying the counter CLK to local GND. Reset and verify that the LEDs hold 0000.</li><li><strong>Probe.</strong> Compare the driver output with CLK at the receiving register. Look for one rising edge per pulse and check the ground return.</li><li><strong>Check data and reset.</strong> If CLK is clean, check that D reads 0001 after reset, that CLR′ is high when released, and that PRE′ is high on a 74HC74.</li></ol><p class="note">The exact fault in the shared-clock setup was not isolated. Check bounce, jumpers, and ground before blaming the ICs.</p></div>
+        <div class="panel"><h3>Uno clock used on the bench</h3><p>Connect D8 to counter CLK and Uno GND to counter GND. Disconnect the JK clock and remove any temporary CLK-to-GND jumper first.</p><pre><code>const int clockPin = 8;
+
+void setup() {
+  digitalWrite(clockPin, LOW);
+  pinMode(clockPin, OUTPUT);
+  delay(2000);
+}
+
+void loop() {
+  digitalWrite(clockPin, HIGH);
+  delay(10);
+  digitalWrite(clockPin, LOW);
+  delay(1990);
+}</code></pre><p class="note">10 ms high pulse every 2 seconds. The adder runs continuously, and all four register bits share this clock.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="bench-check" aria-labelledby="check-title">
+      <p class="eyebrow">Before you finish</p><h2 id="check-title">Verify both builds</h2>
+      <div class="split equal"><div class="panel"><h3>Task 1 · JK flip-flop</h3><ol class="steps"><li>Show the D latch following D and holding its value.</li><li>Show the master–slave D flip-flop changing on a press.</li><li>Demonstrate hold, reset, set, and one toggle per press.</li></ol></div><div class="panel"><h3>Task 2 · Counter</h3><ol class="steps"><li>Reset all four outputs to 0000.</li><li>Show 0001, 0010, 0011, and 0100 on successive pulses.</li><li>Check the wrap from 1111 to 0000.</li></ol></div></div>
+      <p class="closing-question">Which circuit computes the next value, and which circuit decides when to store it?</p>
+    </section>
+    <footer class="slide-footer" aria-label="Slide controls">
+      <button class="button secondary" id="prev-slide">Previous</button>
+      <div class="progress"><span id="slide-count" aria-live="polite">1 / 15</span><progress id="slide-progress" max="15" value="1" aria-label="Deck progress"></progress></div>
+      <button class="button primary" id="next-slide">Next</button>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

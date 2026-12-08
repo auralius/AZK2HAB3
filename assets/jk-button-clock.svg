@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="666" viewBox="0 0 1200 666" role="img" aria-labelledby="title desc">
+  <title id="title">JK pushbutton clock using two 74HC14 Schmitt-trigger inverters</title>
+  <desc id="desc">A normally open button and 100 nanofarad capacitor connect node N to ground. A 47 kilohm resistor pulls N up to five volts. N feeds U5 pin 11. The first inverter output at pin 10 is CLK and feeds pin 5. The second inverter output at pin 6 is CLK prime. Illustrative timing shows button bounce, a fast fall and slow rise at N, and complementary digital outputs.</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#10293e}
+      .head{font-weight:760;font-size:23px}.label{font-weight:700;font-size:17px}.small{font-size:15px}.muted{fill:#486071}.center{text-anchor:middle}
+      .wire,.wave,.guide{fill:none;stroke-linecap:round;stroke-linejoin:round}.wire{stroke:#19394f;stroke-width:3}.wave{stroke-width:3.5}.guide{stroke:#adbec9;stroke-width:1.5;stroke-dasharray:5 6}
+      .green{fill:#006b61}.blue{fill:#2458ac}.purple{fill:#824092}.orange{fill:#a34c00}
+    </style>
+  </defs>
+  <rect width="1200" height="666" rx="18" fill="#fff"/>
+  <text class="head" x="38" y="42">Pushbutton and RC filter</text>
+  <text class="head" x="485" y="42">Two Schmitt-trigger inverters in U5 (74HC14)</text>
+  <path class="wire" d="M310 83v20m0 44v35H528m-218 0v34m0 15v36M122 218v-36h188m-188 67v18H310"/>
+  <rect x="300" y="103" width="20" height="44" rx="2" fill="white" stroke="#19394f" stroke-width="2"/>
+  <text class="label center" x="310" y="72">+5 V</text>
+  <text class="small" x="328" y="132">47 kΩ</text>
+  <path class="wire" d="M293 216h34m-34 15h34M122 218l-18 25m18 6v-6m176 24h24m-20 6h16m-12 6h8"/>
+  <text class="small center" x="119" y="162">Normally open</text>
+  <text class="small center" x="119" y="301">Clock button</text>
+  <text class="small" x="339" y="228">100 nF</text>
+  <circle cx="310" cy="182" r="5" fill="#19394f"/>
+  <text class="label green" x="344" y="168">N · RC node</text>
+  <path class="wire" d="M528 148v68l56-34z M595 182H774M774 148v68l56-34z M841 182h273"/>
+  <circle cx="589.5" cy="182" r="5.5" fill="#fff" stroke="#19394f" stroke-width="3"/>
+  <circle cx="835.5" cy="182" r="5.5" fill="#fff" stroke="#19394f" stroke-width="3"/>
+  <path d="M536 187h8l6-11h7m-15 0h8l4 11h8m220 0h8l6-11h7m-15 0h8l4 11h8" fill="none" stroke="#19394f" stroke-width="1.6"/>
+  <text class="small center" x="507" y="206">p11</text>
+  <text class="small center" x="613" y="206">p10</text>
+  <text class="small center" x="754" y="206">p5</text>
+  <text class="small center" x="861" y="206">p6</text>
+  <circle cx="672" cy="182" r="5" fill="#2458ac"/>
+  <path d="M672 182v-51" stroke="#2458ac" stroke-width="3"/>
+  <text class="label blue center" x="672" y="115">CLK · to slave</text>
+  <text class="label purple" x="930" y="164">CLK′ · to master</text>
+  <text class="small muted" x="484" y="258">U5 p14 to +5 V, p7 to GND, 100 nF across the supply pins.</text>
+  <text class="small muted" x="484" y="283">RC time constant on release: 47 kΩ × 100 nF ≈ 4.7 ms.</text>
+
+  <path d="M38 319H1162" stroke="#d4e1e7"/>
+  <text class="head" x="38" y="350">Timing at each node</text>
+  <text class="small muted" x="1160" y="349" text-anchor="end">Illustrative · not to scale</text>
+  <text class="small muted center" x="430" y="380">Press</text>
+  <text class="small muted center" x="760" y="380">Release</text>
+  <path class="guide" d="M430 389v230M760 389v230"/>
+  <text class="label orange" x="39" y="418">Raw contact</text>
+  <text class="label green" x="39" y="485">N · RC node</text>
+  <text class="label blue" x="39" y="551">CLK · U5 p10</text>
+  <text class="label purple" x="39" y="611">CLK′ · U5 p6</text>
+  <path class="wave" stroke="#a34c00" d="M236 401h194v24h10v-24h9v24h10v-24h9v24h292v-24h10v24h10v-24h12v24h11v-24h333"/>
+  <path class="wave" stroke="#006b61" d="M236 461h194c1 15 4 23 10 25c4-3 7-3 9 0c4-3 6-3 10 0c4-3 7-3 9 0h292c4-3 7-3 10 0c4-3 7-3 10 0c4-3 7-3 12 0c4-3 7-3 11 0c29-21 49-25 105-25h228"/>
+  <text class="small green" x="910" y="503">Slow rise as C recharges</text>
+  <path class="wave" stroke="#2458ac" d="M236 555h199v-24h406v24h295"/>
+  <path class="wave" stroke="#824092" d="M236 591h202v24h406v-24h292"/>
+  <path class="guide" d="M236 635h900"/>
+  <text class="small muted" x="1136" y="654" text-anchor="end">Time</text>
+</svg>
