@@ -18,3 +18,5 @@ The supplied counter schematic depicts the prototype with a 74LS283 and two 74HC
 For the JK, the web deck and final diagram use U5 pins 5 and 6 for the complementary clock. The attached JK PDF has a different inverter assignment.
 
 The JK section starts with the two independent D latches and includes a standalone pushbutton clock schematic and timing diagram.
+
+The Uno clock slide shows the required common-ground jumper. The simulation slide links to the bundled Logisim Evolution file at `assets/sequential_circuit.circ`.

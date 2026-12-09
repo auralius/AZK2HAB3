@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.0.0" version="1.0">
+  This file is intended to be loaded by Logisim-evolution v5.0.0(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0">
+    <tool name="Pin">
+      <a name="appearance" val="classic"/>
+    </tool>
+  </lib>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#FPArithmetic" name="4"/>
+  <lib desc="#Memory" name="5"/>
+  <lib desc="#I/O" name="6"/>
+  <lib desc="#TTL" name="7"/>
+  <lib desc="#TCL" name="8"/>
+  <lib desc="#Base" name="9"/>
+  <lib desc="#BFH-Praktika" name="10"/>
+  <lib desc="#Input/Output-Extra" name="11"/>
+  <lib desc="#Soc" name="12"/>
+  <main name="main"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool map="Button2" name="Poke Tool"/>
+    <tool map="Button3" name="Menu Tool"/>
+    <tool map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool name="Poke Tool"/>
+    <tool name="Edit Tool"/>
+    <tool name="Wiring Tool"/>
+    <tool name="Text Tool"/>
+    <tool name="Image"/>
+    <sep/>
+    <tool name="Pin"/>
+    <tool name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </tool>
+    <sep/>
+    <tool name="NOT Gate"/>
+    <tool name="AND Gate"/>
+    <tool name="OR Gate"/>
+    <tool name="XOR Gate"/>
+    <tool name="NAND Gate"/>
+    <tool name="NOR Gate"/>
+    <sep/>
+    <tool name="D Flip-Flop"/>
+    <tool name="Register"/>
+  </toolbar>
+  <circuit name="main">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="main"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(100,530)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(100,570)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="0" loc="(120,130)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(120,180)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(120,240)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(120,270)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="0" loc="(120,300)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="0" loc="(120,390)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(120,440)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="0" loc="(40,1010)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(40,920)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(70,710)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="0" loc="(70,740)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="0" loc="(70,780)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+    </comp>
+    <comp lib="1" loc="(120,920)" name="NOT Gate"/>
+    <comp lib="1" loc="(350,610)" name="NOT Gate"/>
+    <comp lib="6" loc="(1160,860)" name="LED">
+      <a name="facing" val="south"/>
+    </comp>
+    <comp lib="6" loc="(380,860)" name="LED">
+      <a name="facing" val="south"/>
+    </comp>
+    <comp lib="6" loc="(410,130)" name="LED"/>
+    <comp lib="6" loc="(410,250)" name="LED"/>
+    <comp lib="6" loc="(410,270)" name="LED"/>
+    <comp lib="6" loc="(420,390)" name="LED"/>
+    <comp lib="6" loc="(420,410)" name="LED"/>
+    <comp lib="6" loc="(430,710)" name="LED"/>
+    <comp lib="6" loc="(430,740)" name="LED"/>
+    <comp lib="6" loc="(640,860)" name="LED">
+      <a name="facing" val="south"/>
+    </comp>
+    <comp lib="6" loc="(700,530)" name="LED"/>
+    <comp lib="6" loc="(700,550)" name="LED"/>
+    <comp lib="6" loc="(900,860)" name="LED">
+      <a name="facing" val="south"/>
+    </comp>
+    <comp lib="9" loc="(24,785)" name="Text">
+      <a name="text" val="Clock"/>
+    </comp>
+    <comp lib="9" loc="(269,208)" name="Text">
+      <a name="text" val="Memory"/>
+    </comp>
+    <comp lib="9" loc="(270,635)" name="Text">
+      <a name="text" val="D-Flip Flop"/>
+    </comp>
+    <comp lib="9" loc="(272,818)" name="Text">
+      <a name="text" val="JK FLIP FLOP"/>
+    </comp>
+    <comp lib="9" loc="(38,749)" name="Text">
+      <a name="text" val="K"/>
+    </comp>
+    <comp lib="9" loc="(40,715)" name="Text">
+      <a name="text" val="J"/>
+    </comp>
+    <comp lib="9" loc="(498,1039)" name="Text">
+      <a name="text" val="SHIFT REGISTER"/>
+    </comp>
+    <comp lib="9" loc="(51,575)" name="Text">
+      <a name="text" val="Clock"/>
+    </comp>
+    <comp lib="9" loc="(528,726)" name="Text">
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text">J = 1, K = 0, pulse: Q should go to 1.
+J = 0, K = 0, pulse a few times: Q should stay at 1.
+J = 0, K = 1, pulse: Q should go to 0.
+J = 1, K = 1, pulse repeatedly: Q should flip on every rising edge</a>
+    </comp>
+    <comp lib="9" loc="(629,153)" name="Text">
+      <a name="text">Auralius Manurung
+Teknik Digital
+2026</a>
+    </comp>
+    <comp lib="9" loc="(64,537)" name="Text">
+      <a name="text" val="D"/>
+    </comp>
+    <comp lib="9" loc="(66,277)" name="Text">
+      <a name="text" val="Enable"/>
+    </comp>
+    <comp lib="9" loc="(66,443)" name="Text">
+      <a name="text" val="Enable"/>
+    </comp>
+    <comp lib="9" loc="(70,185)" name="Text">
+      <a name="text" val="Write"/>
+    </comp>
+    <comp lib="9" loc="(75,130)" name="Text">
+      <a name="text" val="Data"/>
+    </comp>
+    <comp lib="9" loc="(80,245)" name="Text">
+      <a name="text" val="S"/>
+    </comp>
+    <comp lib="9" loc="(80,308)" name="Text">
+      <a name="text" val="R"/>
+    </comp>
+    <comp lib="9" loc="(85,394)" name="Text">
+      <a name="text" val="D"/>
+    </comp>
+    <comp lib="9" loc="(935,730)" name="Text">
+      <a name="halign" val="left"/>
+      <a name="text">inisialisasi dengan J=0 dan K=1, 
+pulse Clock beberapa kali
+sampai Q=0 dan Qn=1</a>
+    </comp>
+    <comp loc="(1140,900)" name="JK_FLIP_FLOP"/>
+    <comp loc="(360,900)" name="JK_FLIP_FLOP"/>
+    <comp loc="(380,130)" name="BASIC_MEMORY"/>
+    <comp loc="(380,710)" name="JK_FLIP_FLOP"/>
+    <comp loc="(390,250)" name="SR_LATCH"/>
+    <comp loc="(390,390)" name="D_LATCH"/>
+    <comp loc="(390,530)" name="D_LATCH">
+      <a name="label" val="MASTER"/>
+    </comp>
+    <comp loc="(620,900)" name="JK_FLIP_FLOP"/>
+    <comp loc="(670,530)" name="D_LATCH">
+      <a name="label" val="SLAVE"/>
+    </comp>
+    <comp loc="(880,900)" name="JK_FLIP_FLOP"/>
+    <wire from="(100,530)" to="(170,530)"/>
+    <wire from="(100,570)" to="(130,570)"/>
+    <wire from="(1140,900)" to="(1160,900)"/>
+    <wire from="(1160,860)" to="(1160,900)"/>
+    <wire from="(120,130)" to="(160,130)"/>
+    <wire from="(120,180)" to="(140,180)"/>
+    <wire from="(120,240)" to="(170,240)"/>
+    <wire from="(120,270)" to="(170,270)"/>
+    <wire from="(120,300)" to="(150,300)"/>
+    <wire from="(120,390)" to="(170,390)"/>
+    <wire from="(120,440)" to="(130,440)"/>
+    <wire from="(120,920)" to="(140,920)"/>
+    <wire from="(130,410)" to="(130,440)"/>
+    <wire from="(130,410)" to="(170,410)"/>
+    <wire from="(130,550)" to="(130,570)"/>
+    <wire from="(130,550)" to="(170,550)"/>
+    <wire from="(130,570)" to="(130,610)"/>
+    <wire from="(130,610)" to="(320,610)"/>
+    <wire from="(130,730)" to="(130,740)"/>
+    <wire from="(130,730)" to="(160,730)"/>
+    <wire from="(140,150)" to="(140,180)"/>
+    <wire from="(140,150)" to="(160,150)"/>
+    <wire from="(140,750)" to="(140,780)"/>
+    <wire from="(140,750)" to="(160,750)"/>
+    <wire from="(150,290)" to="(150,300)"/>
+    <wire from="(150,290)" to="(170,290)"/>
+    <wire from="(160,130)" to="(170,130)"/>
+    <wire from="(170,240)" to="(170,250)"/>
+    <wire from="(350,610)" to="(430,610)"/>
+    <wire from="(360,900)" to="(380,900)"/>
+    <wire from="(360,920)" to="(400,920)"/>
+    <wire from="(380,1010)" to="(640,1010)"/>
+    <wire from="(380,130)" to="(410,130)"/>
+    <wire from="(380,710)" to="(430,710)"/>
+    <wire from="(380,730)" to="(400,730)"/>
+    <wire from="(380,860)" to="(380,900)"/>
+    <wire from="(380,900)" to="(400,900)"/>
+    <wire from="(380,940)" to="(380,1010)"/>
+    <wire from="(380,940)" to="(400,940)"/>
+    <wire from="(390,250)" to="(410,250)"/>
+    <wire from="(390,270)" to="(410,270)"/>
+    <wire from="(390,390)" to="(420,390)"/>
+    <wire from="(390,410)" to="(420,410)"/>
+    <wire from="(390,530)" to="(450,530)"/>
+    <wire from="(40,1010)" to="(80,1010)"/>
+    <wire from="(40,920)" to="(60,920)"/>
+    <wire from="(400,730)" to="(400,740)"/>
+    <wire from="(400,740)" to="(430,740)"/>
+    <wire from="(430,550)" to="(430,610)"/>
+    <wire from="(430,550)" to="(450,550)"/>
+    <wire from="(60,900)" to="(140,900)"/>
+    <wire from="(60,900)" to="(60,920)"/>
+    <wire from="(60,920)" to="(90,920)"/>
+    <wire from="(620,900)" to="(640,900)"/>
+    <wire from="(620,920)" to="(660,920)"/>
+    <wire from="(640,1010)" to="(900,1010)"/>
+    <wire from="(640,860)" to="(640,900)"/>
+    <wire from="(640,900)" to="(660,900)"/>
+    <wire from="(640,940)" to="(640,1010)"/>
+    <wire from="(640,940)" to="(660,940)"/>
+    <wire from="(670,530)" to="(700,530)"/>
+    <wire from="(670,550)" to="(700,550)"/>
+    <wire from="(70,710)" to="(160,710)"/>
+    <wire from="(70,740)" to="(130,740)"/>
+    <wire from="(70,780)" to="(140,780)"/>
+    <wire from="(80,1010)" to="(380,1010)"/>
+    <wire from="(80,940)" to="(140,940)"/>
+    <wire from="(80,940)" to="(80,1010)"/>
+    <wire from="(880,900)" to="(900,900)"/>
+    <wire from="(880,920)" to="(920,920)"/>
+    <wire from="(900,860)" to="(900,900)"/>
+    <wire from="(900,900)" to="(920,900)"/>
+    <wire from="(900,940)" to="(900,1010)"/>
+    <wire from="(900,940)" to="(920,940)"/>
+  </circuit>
+  <circuit name="D_LATCH">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="D_LATCH"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(270,170)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="D"/>
+    </comp>
+    <comp lib="0" loc="(270,270)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+      <a name="label" val="EN"/>
+    </comp>
+    <comp lib="0" loc="(640,240)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Q"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(640,310)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qn"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(370,350)" name="NOT Gate"/>
+    <comp lib="1" loc="(450,190)" name="NAND Gate"/>
+    <comp lib="1" loc="(460,330)" name="NAND Gate"/>
+    <comp lib="1" loc="(590,210)" name="NAND Gate"/>
+    <comp lib="1" loc="(590,310)" name="NAND Gate"/>
+    <comp lib="6" loc="(640,210)" name="LED"/>
+    <comp lib="6" loc="(640,270)" name="LED"/>
+    <comp lib="9" loc="(475,385)" name="Text">
+      <a name="text" val="D-Latch"/>
+    </comp>
+    <comp lib="9" loc="(670,215)" name="Text">
+      <a name="text" val="Q"/>
+    </comp>
+    <comp lib="9" loc="(675,275)" name="Text">
+      <a name="text" val="Q'"/>
+    </comp>
+    <wire from="(270,170)" to="(310,170)"/>
+    <wire from="(270,270)" to="(360,270)"/>
+    <wire from="(310,170)" to="(310,350)"/>
+    <wire from="(310,170)" to="(390,170)"/>
+    <wire from="(310,350)" to="(340,350)"/>
+    <wire from="(360,210)" to="(360,270)"/>
+    <wire from="(360,210)" to="(390,210)"/>
+    <wire from="(360,270)" to="(360,310)"/>
+    <wire from="(360,310)" to="(400,310)"/>
+    <wire from="(370,350)" to="(400,350)"/>
+    <wire from="(450,190)" to="(530,190)"/>
+    <wire from="(460,330)" to="(530,330)"/>
+    <wire from="(490,230)" to="(490,270)"/>
+    <wire from="(490,230)" to="(530,230)"/>
+    <wire from="(490,270)" to="(620,270)"/>
+    <wire from="(510,250)" to="(510,290)"/>
+    <wire from="(510,250)" to="(620,250)"/>
+    <wire from="(510,290)" to="(530,290)"/>
+    <wire from="(590,210)" to="(620,210)"/>
+    <wire from="(590,310)" to="(620,310)"/>
+    <wire from="(620,210)" to="(620,240)"/>
+    <wire from="(620,210)" to="(640,210)"/>
+    <wire from="(620,240)" to="(620,250)"/>
+    <wire from="(620,240)" to="(640,240)"/>
+    <wire from="(620,270)" to="(620,310)"/>
+    <wire from="(620,270)" to="(640,270)"/>
+    <wire from="(620,310)" to="(640,310)"/>
+  </circuit>
+  <circuit name="SR_LATCH">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="SR_LATCH"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(150,440)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="S"/>
+    </comp>
+    <comp lib="0" loc="(150,540)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="EN"/>
+    </comp>
+    <comp lib="0" loc="(150,630)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="R"/>
+    </comp>
+    <comp lib="0" loc="(400,480)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Q"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(400,590)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qn"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(250,460)" name="AND Gate"/>
+    <comp lib="1" loc="(250,610)" name="AND Gate"/>
+    <comp lib="1" loc="(360,480)" name="NOR Gate"/>
+    <comp lib="1" loc="(360,590)" name="NOR Gate"/>
+    <comp lib="9" loc="(275,685)" name="Text">
+      <a name="text" val="SR-Latch"/>
+    </comp>
+    <comp lib="9" loc="(490,475)" name="Text">
+      <a name="font" val="SansSerif plain 10"/>
+      <a name="halign" val="left"/>
+      <a name="text">Test sequence:
+
+Enable = 1, S = 1, R = 0: Q goes to 1 (set).
+Enable = 0: Q stays 1 (hold).
+Enable = 1, S = 0, R = 1: Q goes to 0 (reset).
+Enable = 0: Q stays 0.
+
+Don’t test with S = R = 1 while Enable = 1, since that is the forbidden state.</a>
+    </comp>
+    <wire from="(150,440)" to="(200,440)"/>
+    <wire from="(150,540)" to="(170,540)"/>
+    <wire from="(150,630)" to="(200,630)"/>
+    <wire from="(170,480)" to="(170,540)"/>
+    <wire from="(170,480)" to="(200,480)"/>
+    <wire from="(170,540)" to="(170,590)"/>
+    <wire from="(170,590)" to="(200,590)"/>
+    <wire from="(250,460)" to="(300,460)"/>
+    <wire from="(250,610)" to="(300,610)"/>
+    <wire from="(270,500)" to="(270,540)"/>
+    <wire from="(270,500)" to="(300,500)"/>
+    <wire from="(270,540)" to="(380,540)"/>
+    <wire from="(280,530)" to="(280,570)"/>
+    <wire from="(280,530)" to="(380,530)"/>
+    <wire from="(280,570)" to="(300,570)"/>
+    <wire from="(360,480)" to="(380,480)"/>
+    <wire from="(360,590)" to="(380,590)"/>
+    <wire from="(380,480)" to="(380,530)"/>
+    <wire from="(380,480)" to="(400,480)"/>
+    <wire from="(380,540)" to="(380,590)"/>
+    <wire from="(380,590)" to="(400,590)"/>
+  </circuit>
+  <circuit name="JK_FLIP_FLOP">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="JK_FLIP_FLOP"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(1150,320)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Q"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(1150,350)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qn"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(170,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+      <a name="label" val="J"/>
+    </comp>
+    <comp lib="0" loc="(170,360)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+      <a name="label" val="K"/>
+    </comp>
+    <comp lib="0" loc="(170,440)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="behavior" val="pulldown"/>
+      <a name="label" val="CLOCK"/>
+    </comp>
+    <comp lib="1" loc="(220,360)" name="NOT Gate"/>
+    <comp lib="1" loc="(310,260)" name="AND Gate"/>
+    <comp lib="1" loc="(310,380)" name="AND Gate"/>
+    <comp lib="1" loc="(440,320)" name="OR Gate"/>
+    <comp lib="1" loc="(510,340)" name="NOT Gate"/>
+    <comp lib="9" loc="(424,600)" name="Text">
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text">J = 1, K = 0, pulse: Q should go to 1.
+J = 0, K = 0, pulse a few times: Q should stay at 1.
+J = 0, K = 1, pulse: Q should go to 0.
+J = 1, K = 1, pulse repeatedly: Q should flip on every rising edge</a>
+    </comp>
+    <comp lib="9" loc="(596,538)" name="Text">
+      <a name="text" val="JK FLIP FLOP"/>
+    </comp>
+    <comp loc="(1050,320)" name="D_LATCH"/>
+    <comp loc="(750,320)" name="D_LATCH"/>
+    <wire from="(1050,320)" to="(1100,320)"/>
+    <wire from="(1050,340)" to="(1070,340)"/>
+    <wire from="(1070,200)" to="(1070,340)"/>
+    <wire from="(1070,340)" to="(1120,340)"/>
+    <wire from="(1100,320)" to="(1100,500)"/>
+    <wire from="(1100,320)" to="(1150,320)"/>
+    <wire from="(1120,340)" to="(1120,350)"/>
+    <wire from="(1120,350)" to="(1150,350)"/>
+    <wire from="(170,280)" to="(260,280)"/>
+    <wire from="(170,360)" to="(190,360)"/>
+    <wire from="(170,440)" to="(450,440)"/>
+    <wire from="(220,360)" to="(260,360)"/>
+    <wire from="(230,200)" to="(1070,200)"/>
+    <wire from="(230,200)" to="(230,240)"/>
+    <wire from="(230,240)" to="(260,240)"/>
+    <wire from="(230,400)" to="(230,500)"/>
+    <wire from="(230,400)" to="(260,400)"/>
+    <wire from="(230,500)" to="(1100,500)"/>
+    <wire from="(310,260)" to="(350,260)"/>
+    <wire from="(310,380)" to="(350,380)"/>
+    <wire from="(350,260)" to="(350,300)"/>
+    <wire from="(350,300)" to="(390,300)"/>
+    <wire from="(350,340)" to="(350,380)"/>
+    <wire from="(350,340)" to="(390,340)"/>
+    <wire from="(440,320)" to="(530,320)"/>
+    <wire from="(450,340)" to="(450,440)"/>
+    <wire from="(450,340)" to="(480,340)"/>
+    <wire from="(450,440)" to="(770,440)"/>
+    <wire from="(510,340)" to="(530,340)"/>
+    <wire from="(750,320)" to="(830,320)"/>
+    <wire from="(770,340)" to="(770,440)"/>
+    <wire from="(770,340)" to="(830,340)"/>
+  </circuit>
+  <circuit name="BASIC_MEMORY">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="BASIC_MEMORY"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(230,210)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="DATA"/>
+    </comp>
+    <comp lib="0" loc="(230,250)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="WRITE"/>
+    </comp>
+    <comp lib="0" loc="(510,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="DATA_OUT"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(360,200)" name="NOT Gate"/>
+    <comp lib="1" loc="(440,200)" name="NOT Gate"/>
+    <comp lib="2" loc="(310,200)" name="Multiplexer"/>
+    <comp lib="9" loc="(381,268)" name="Text">
+      <a name="text" val="Memory"/>
+    </comp>
+    <wire from="(230,210)" to="(280,210)"/>
+    <wire from="(230,250)" to="(290,250)"/>
+    <wire from="(250,150)" to="(250,190)"/>
+    <wire from="(250,150)" to="(460,150)"/>
+    <wire from="(250,190)" to="(280,190)"/>
+    <wire from="(290,220)" to="(290,250)"/>
+    <wire from="(310,200)" to="(330,200)"/>
+    <wire from="(360,200)" to="(410,200)"/>
+    <wire from="(440,200)" to="(460,200)"/>
+    <wire from="(460,150)" to="(460,200)"/>
+    <wire from="(460,200)" to="(510,200)"/>
+  </circuit>
+</project>

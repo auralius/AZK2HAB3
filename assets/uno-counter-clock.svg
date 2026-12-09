@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350" role="img" aria-labelledby="title desc">
+  <title id="title">Arduino Uno clock wiring for the counter</title>
+  <desc id="desc">Run two jumpers. Arduino Uno D8 connects to the counter clock input. Arduino Uno GND must connect to the counter ground rail. The counter keeps its own regulated five-volt supply.</desc>
+  <style>
+    text{font-family:system-ui,sans-serif;fill:#10293e}.title{font-size:29px;font-weight:760}.label{font-size:22px;font-weight:740}.small{font-size:17px}.center{text-anchor:middle}.clk{fill:#2458ac}.gnd{fill:#006b61}.muted{fill:#486071}
+  </style>
+  <rect width="1080" height="350" rx="18" fill="#fff"/>
+  <rect x="35" y="38" width="267" height="238" rx="14" fill="#edf4f8" stroke="#b1c8d4" stroke-width="2"/>
+  <rect x="778" y="38" width="267" height="238" rx="14" fill="#edf4f8" stroke="#b1c8d4" stroke-width="2"/>
+  <text x="60" y="84" class="title">Arduino Uno</text>
+  <text x="803" y="84" class="title">Counter board</text>
+  <text x="60" y="110" class="small muted">5 V clock source</text>
+  <text x="803" y="110" class="small muted">Keep its existing 5 V supply</text>
+  <path d="M302 153H778" stroke="#2458ac" stroke-width="4" fill="none"/>
+  <path d="M302 220H778" stroke="#006b61" stroke-width="6" fill="none"/>
+  <circle cx="302" cy="153" r="6" fill="#2458ac"/><circle cx="778" cy="153" r="6" fill="#2458ac"/>
+  <circle cx="302" cy="220" r="6" fill="#006b61"/><circle cx="778" cy="220" r="6" fill="#006b61"/>
+  <text x="275" y="161" class="label clk" text-anchor="end">D8</text>
+  <text x="803" y="161" class="label clk">CLK input</text>
+  <text x="540" y="138" class="small clk center">Clock pulse jumper</text>
+  <text x="275" y="228" class="label gnd" text-anchor="end">GND</text>
+  <text x="803" y="228" class="label gnd">GND rail</text>
+  <text x="540" y="205" class="label gnd center">GND jumper is required</text>
+  <text x="540" y="255" class="small gnd center">Both boards need the same 0 V reference.</text>
+  <text x="540" y="321" class="small center">Disconnect the JK clock output before connecting D8.</text>
+</svg>
