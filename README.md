@@ -2,6 +2,8 @@
 
 Breadboard laboratory exercises on a **master–slave JK flip-flop** and a **4-bit synchronous up-counter**.
 
+__URL: https://auralius.github.io/AZK2HAB3/__
+
 ## Lab slides
 
 Open the live slide deck from **Deployments → github-pages** in the repository. The deck includes the wiring diagrams, parts lists, three demo videos, and an interactive counter. The slide source is on the `ghpage` branch. To view that copy locally, check out `ghpage` and open `index.html`.
