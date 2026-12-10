@@ -2,11 +2,10 @@
 
 Breadboard laboratory exercises on a **master–slave JK flip-flop** and a **4-bit synchronous up-counter**.
 
-__URL: https://auralius.github.io/AZK2HAB3/__
 
 ## Lab slides
 
-Open the live slide deck from **Deployments → github-pages** in the repository. The deck includes the wiring diagrams, parts lists, three demo videos, and an interactive counter. The slide source is on the `ghpage` branch. To view that copy locally, check out `ghpage` and open `index.html`.
+__URL: https://auralius.github.io/AZK2HAB3/__
 
 ## Task 1 · Master–slave JK flip-flop
 
@@ -71,10 +70,3 @@ The project includes basic memory, SR and D latches, and a JK flip-flop.
 2. [Download `sequential_circuit.circ`](https://www.dropbox.com/scl/fi/52kysw2j9iqqqibx9x5av/sequential_circuit.circ?rlkey=6aw6ibi6kxgxzgnbwa18ipcqk&st=h3kvwdkc&dl=1).
 3. In Logisim Evolution, choose **File → Open** and select the circuit file.
 
-## GitHub Pages deployment
-
-1. Keep this `README.md` at the root of **`main`**.
-2. Put the slide package contents at the root of **`ghpage`**, including `index.html`, `styles.css`, `deck.js`, `assets/`, and `.nojekyll`.
-3. In **Settings → Pages**, choose **Deploy from a branch**, select **`ghpage`** and **`/ (root)`**, then save. After deployment, open the URL shown in Pages settings.
-
-[GitHub Pages publishing source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
