@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AZK2HAB3 Teknik Digital hands-on slides for a JK flip-flop and a 4-bit synchronous counter.">
+<meta name="description" content="AZK2HAB3 Teknik Digital hands-on slides for a JK flip-flop and a choice of synchronous or ripple 4-bit counter.">
 <title>Teknik Digital · AZK2HAB3 hands-on lab</title>
 <link rel="stylesheet" href="styles.css">
 <script src="deck.js" defer></script>
@@ -31,11 +31,19 @@
       <a href="#counter-bom">Counter bill of materials</a>
       <a href="#clocking">Clock diagnostics</a>
       <a href="#uno-clock">Arduino Uno clock</a>
+      <p>Task 3 · Alternative to Task 2</p>
+      <a href="#ripple-counter">Ripple counter operation</a>
+      <a href="#ripple-demo">Ripple counter demonstration</a>
+      <a href="#ripple-wiring">Ripple counter wiring</a>
+      <a href="#ripple-bom">Ripple counter bill of materials</a>
+      <a href="#ripple-timing">Propagation delay</a>
+      <p>Resources</p>
       <a href="#logisim">Logisim Evolution</a>
       <a href="#bench-check">Functional verification</a>
       <p>Appendix</p>
       <a href="#jk-pinouts">JK IC pinouts</a>
       <a href="#counter-pinouts">Counter IC pinouts</a>
+      <a href="#ripple-pinout">7476 pinout</a>
     </nav>
     <div class="sidebar-bottom"><span>Hands-on session</span><kbd>←</kbd><kbd>→</kbd></div>
   </aside>
@@ -45,8 +53,8 @@
       <div class="cover-copy">
         <p class="eyebrow">AZK2HAB3 · Hands-on session</p>
         <h1 id="start-title">Sequential <em>logic</em></h1>
-        <p class="lead">Laboratory exercises on the master–slave JK flip-flop and the 4-bit synchronous counter.</p>
-        <div class="actions"><a class="button primary" href="#jk-stage-1">Start Task 1</a><a class="button secondary" href="#counter">Go to Task 2</a></div>
+        <p class="lead">Build the master–slave JK flip-flop in Task 1. Then choose one 4-bit counter build, either the synchronous counter in Task 2 or the ripple counter in Task 3.</p>
+        <div class="actions"><a class="button primary" href="#jk-stage-1">Start Task 1</a><a class="button secondary" href="#counter">Task 2 · Synchronous counter</a><a class="button secondary" href="#ripple-counter">Task 3 · Ripple counter</a></div>
       </div>
       <div class="cover-visual">
         <div class="cover-trace" aria-hidden="true"><svg viewBox="0 0 420 180" preserveAspectRatio="none"><path d="M0 123h52V60h65v63h63V60h65v63h63V60h65v63h47" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
@@ -220,6 +228,95 @@ void loop() {
       </div>
     </section>
 
+    <section class="slide" id="ripple-counter" aria-labelledby="ripple-title">
+      <p class="eyebrow">Task 3 · Architecture</p><h2 id="ripple-title">4-bit ripple counter</h2>
+      <p class="lead">As an alternative to Task 2, build a 4-bit up-counter with two SN74LS76N dual JK flip-flops and a 74LS14 pushbutton clock.</p>
+      <div class="split">
+        <a class="schematic" href="assets/ripple-counter.webp" target="_blank" rel="noopener"><img src="assets/ripple-counter.webp" alt="Four falling-edge-triggered JK flip-flops with J and K tied HIGH. The external clock drives FF0. Q0 drives FF1, Q1 drives FF2, and Q2 drives FF3."><span>Open the ripple chain diagram</span></a>
+        <div class="panel">
+          <h3>Clock distribution</h3>
+          <ol class="steps">
+            <li>Set J = K = 1 on all four stages so each stage toggles when clocked.</li>
+            <li>Apply the pushbutton clock to FF0. Use each stage’s Q output to clock the next stage on its falling edge.</li>
+            <li>Read the four LEDs as <strong>Q3 Q2 Q1 Q0</strong>, with Q0 as the least significant bit. The hexadecimal count advances through F and wraps to 0.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="ripple-demo" aria-labelledby="ripple-demo-title">
+      <p class="eyebrow">Task 3 · Demo</p><h2 id="ripple-demo-title">Ripple counter demonstration</h2>
+      <div class="media-grid">
+        <div class="video-frame portrait">
+          <video controls playsinline preload="none" poster="assets/ripple-counter-poster.jpg" aria-label="Breadboard demonstration of the four-bit JK ripple counter" src="assets/ripple-counter.mp4"></video>
+          <div class="video-links"><a href="https://www.dropbox.com/scl/fi/eu45wrdfnmjcpg8r6bjwm/RIPPLE-COUNTER.mp4?rlkey=pdz5o199uu73woox4vm6o9lu8&amp;st=9f0thml5&amp;dl=0" target="_blank" rel="noopener">Open in Dropbox</a></div>
+        </div>
+        <div class="media-copy">
+          <h3>Reading the LEDs</h3>
+          <p>LED0 changes on every count. LED1, LED2, and LED3 change every two, four, and eight counts, respectively. At rollover, all four LEDs are on and the next count turns them all off.</p>
+          <p class="note">This build omits the reset button. The initial count can vary at power-up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="ripple-wiring" aria-labelledby="ripple-wiring-title">
+      <p class="eyebrow">Task 3 · Assembly</p><h2 id="ripple-wiring-title">Ripple counter wiring</h2>
+      <a class="schematic" href="assets/ripple-counter-wiring.pdf" target="_blank" rel="noopener"><img src="assets/ripple-counter-wiring.webp" loading="lazy" alt="Pin-numbered wiring for two SN74LS76N chips and a 74LS14 pushbutton clock with a 4.7 kilohm resistor and 10 microfarad capacitor. The four Q outputs branch to active-high LEDs. Clear is tied HIGH."><span>Open the full-size wiring diagram (PDF)</span></a>
+      <div class="split equal">
+        <div>
+          <table>
+            <thead><tr><th>Stage</th><th>CLK connection</th><th>Q branch to LED</th></tr></thead>
+            <tbody>
+              <tr><td>FF0 · U1A</td><td>U3 p6 → U1 p1</td><td>U1 p15 → LED0</td></tr>
+              <tr><td>FF1 · U1B</td><td>U1 p15 → U1 p6</td><td>U1 p11 → LED1</td></tr>
+              <tr><td>FF2 · U2A</td><td>U1 p11 → U2 p1</td><td>U2 p15 → LED2</td></tr>
+              <tr><td>FF3 · U2B</td><td>U2 p15 → U2 p6</td><td>U2 p11 → LED3</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Wire each indicator as Q → 1 kΩ → LED anode. Connect each LED cathode to GND. The prototype counted correctly with this active-high arrangement after the active-low Q′ arrangement gave incorrect results.</p>
+        </div>
+        <div class="panel">
+          <h3>Power, clock, and control</h3>
+          <ol class="steps">
+            <li>Connect VCC to +5 V and GND to the common ground rail. U1 and U2 use pins <strong>5 and 13</strong>. U3 uses pins <strong>14 and 7</strong>. Place 100 nF across the supply pins of each IC.</li>
+            <li>On U1 and U2, tie J and K (p4, p9, p12, p16), PRE′ (p2 and p7), and CLR′ (p3 and p8) to +5 V.</li>
+            <li>Connect 4.7 kΩ from +5 V to node N. Connect the clock button and the 10 µF capacitor from N to GND, with capacitor positive at N.</li>
+            <li>Run N → U3 p11, U3 p10 → U3 p5, and U3 p6 → U1 p1. This gives a falling clock edge on press.</li>
+          </ol>
+          <p class="note"><a href="#ripple-pinout">7476 pinout reference</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="ripple-bom" aria-labelledby="ripple-bom-title">
+      <p class="eyebrow">Task 3 · BOM</p><h2 id="ripple-bom-title">Ripple counter bill of materials</h2>
+      <div class="split equal">
+        <table>
+          <thead><tr><th>Qty</th><th>Component</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>SN74LS76N</td><td>Four JK stages</td></tr>
+            <tr><td>1</td><td>74LS14</td><td>Schmitt-trigger clock</td></tr>
+            <tr><td>1</td><td>4.7 kΩ resistor</td><td>Clock pull-up</td></tr>
+            <tr><td>1</td><td>10 µF electrolytic capacitor</td><td>Clock filter</td></tr>
+            <tr><td>1</td><td>Normally open pushbutton</td><td>Clock input</td></tr>
+            <tr><td>3</td><td>100 nF ceramic capacitors</td><td>Supply decoupling</td></tr>
+            <tr><td>4 each</td><td>LEDs and 1 kΩ resistors</td><td>Active-high bit indicators</td></tr>
+          </tbody>
+        </table>
+        <div class="panel"><h3>Bench supplies</h3><p>Use a regulated 5 V supply, a breadboard, and jumper wires. Use a common ground rail for all three ICs.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="ripple-timing" aria-labelledby="ripple-timing-title">
+      <p class="eyebrow">Task 3 · Verification</p><h2 id="ripple-timing-title">Propagation delay</h2>
+      <div class="split equal">
+        <div class="panel"><h3>Count sequence</h3><p>Advance to the first all-off state and use it as count 0. Record Q3–Q0 after each transition settles. Verify one increment per press and rollover after 1111.</p><p class="ripple-sequence"><code>0000 → 0001 → 0010 → … → 1111 → 0000</code></p></div>
+        <div class="panel"><h3>Transition at 7 → 8</h3><p>Probe Q0–Q3 with a logic analyzer or oscilloscope. The idealized sequence below shows the brief intermediate states as the edge propagates through four stages.</p><p class="ripple-sequence"><code>0111 → 0110 → 0100 → 0000 → 1000</code></p></div>
+      </div>
+      <table><thead><tr><th>Clock distribution</th><th>Task 2 · Synchronous counter</th><th>Task 3 · Ripple counter</th></tr></thead><tbody><tr><td>Clock path</td><td>One clock net drives every register bit.</td><td>Each stage clocks the next stage.</td></tr><tr><td>Output timing</td><td>All bits sample on the same edge, then update after their clock-to-Q delays.</td><td>Multi-bit transitions accumulate propagation delay along the chain.</td></tr></tbody></table>
+      <p class="note"><a href="https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters/">Reference on ripple-counter timing</a></p>
+    </section>
+
     <section class="slide" id="logisim" aria-labelledby="logisim-title">
       <p class="eyebrow">Simulation · Logisim Evolution</p><h2 id="logisim-title">Sequential circuit simulation</h2>
       <p class="lead">The supplied project includes basic memory, SR and D latches, and a JK flip-flop.</p>
@@ -231,7 +328,8 @@ void loop() {
 
     <section class="slide" id="bench-check" aria-labelledby="check-title">
       <p class="eyebrow">Laboratory assessment</p><h2 id="check-title">Functional verification</h2>
-      <div class="split equal"><div class="panel"><h3>Task 1 · JK flip-flop</h3><ol class="steps"><li>Verify D-latch transparency and state retention.</li><li>Verify that the master–slave D flip-flop captures D on a rising clock edge.</li><li>Demonstrate hold, reset, set, and one toggle per press.</li></ol></div><div class="panel"><h3>Task 2 · Counter</h3><ol class="steps"><li>Reset all four outputs to 0000.</li><li>Verify the sequence 0001, 0010, 0011, and 0100 on successive pulses.</li><li>Verify rollover at 1111.</li></ol></div></div>
+      <p class="lead">Complete Task 1 and the verification for your chosen counter, Task 2 or Task 3.</p>
+      <div class="split equal"><div class="panel"><h3>Task 1 · JK flip-flop</h3><ol class="steps"><li>Verify D-latch transparency and state retention.</li><li>Verify that the master–slave D flip-flop captures D on a rising clock edge.</li><li>Demonstrate hold, reset, set, and one toggle per press.</li></ol></div><div class="panel"><h3>Task 2 · Counter</h3><ol class="steps"><li>Reset all four outputs to 0000.</li><li>Verify the sequence 0001, 0010, 0011, and 0100 on successive pulses.</li><li>Verify rollover at 1111.</li></ol></div><div class="panel"><h3>Task 3 · Ripple counter</h3><ol class="steps"><li>Verify the settled count sequence and rollover.</li><li>Identify the clock edge and intermediate states at 7 → 8.</li></ol></div></div>
       <p class="closing-question">Which circuit computes the next value, and which circuit decides when to store it?</p>
     </section>
     <section class="slide" id="jk-pinouts" aria-labelledby="jk-pinouts-title">
@@ -255,9 +353,35 @@ void loop() {
       </div>
     </section>
 
+    <section class="slide" id="ripple-pinout" aria-labelledby="ripple-pinout-title">
+      <p class="eyebrow">Appendix · Task 3</p><h2 id="ripple-pinout-title">7476 pinout</h2>
+      <p class="lead">Both SN74LS76N packages use pin 5 for VCC and pin 13 for GND.</p>
+      <div class="split equal">
+        <figure class="pinout">
+          <a href="assets/pinout-7476.webp" target="_blank" rel="noopener"><img src="assets/pinout-7476.webp" loading="lazy" width="528" height="378" alt="7476 DIP top view with the notch on the left. Pin 1 is at the lower left. Pin 5 is VCC and pin 13 is GND."></a>
+          <figcaption><strong>SN74LS76N · U1 and U2</strong><span>Pin 10 is <strong>2Q′</strong>. The illustration labels it 1Q′.</span></figcaption>
+        </figure>
+        <div>
+          <table>
+            <thead><tr><th>Signal</th><th>First flip-flop</th><th>Second flip-flop</th></tr></thead>
+            <tbody>
+              <tr><td>CLK</td><td>1</td><td>6</td></tr>
+              <tr><td>PRE′</td><td>2</td><td>7</td></tr>
+              <tr><td>CLR′</td><td>3</td><td>8</td></tr>
+              <tr><td>J</td><td>4</td><td>9</td></tr>
+              <tr><td>K</td><td>16</td><td>12</td></tr>
+              <tr><td>Q</td><td>15</td><td>11</td></tr>
+              <tr><td>Q′</td><td>14</td><td>10</td></tr>
+            </tbody>
+          </table>
+          <p class="note"><a href="https://www.ti.com/lit/ds/symlink/sn5476.pdf" target="_blank" rel="noopener">7476-family datasheet</a></p>
+        </div>
+      </div>
+    </section>
+
     <footer class="slide-footer" aria-label="Slide controls">
       <button class="button secondary" id="prev-slide">Previous</button>
-      <div class="progress"><span id="slide-count" aria-live="polite">1 / 19</span><progress id="slide-progress" max="19" value="1" aria-label="Deck progress"></progress></div>
+      <div class="progress"><span id="slide-count" aria-live="polite">1 / 25</span><progress id="slide-progress" max="25" value="1" aria-label="Deck progress"></progress></div>
       <button class="button primary" id="next-slide">Next</button>
     </footer>
   </main>
