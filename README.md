@@ -13,7 +13,7 @@ All local links work from a project subpath. The four demo slides link to their 
 
 ## Circuit variants
 
-The supplied counter schematic depicts the prototype with a 74LS283 and two 74HC74s. The assembly deck depicts a 74HC283 and a 74HC175. Use the wiring and BOM for the implementation you are building.
+The supplied counter schematic depicts the prototype with a 74LS283 and two 74HC74s. The assembly deck depicts a 74HC283 and a 74HC175. Use the wiring and BOM for the implementation you are building. The Task 2 timing slide uses a slow-motion 3 → 4 animation to show the adder and register operating together.
 
 For the JK, the web deck and final diagram use U5 pins 5 and 6 for the complementary clock. The attached JK PDF has a different inverter assignment.
 
@@ -21,4 +21,4 @@ The JK section starts with the two independent D latches and includes a standalo
 
 The Uno clock slide shows the required common-ground jumper. The simulation slide links to the bundled Logisim Evolution file at `assets/sequential_circuit.circ`.
 
-Task 3 uses two SN74LS76N ICs, a 74LS14 pushbutton clock with a 4.7 kΩ resistor and 10 µF capacitor, and four active-high LED branches on the Q outputs. The schematic is `assets/ripple-counter-wiring.pdf`. The 7476 pinout is in the appendix.
+Task 3 uses two SN74LS76N ICs, a 74LS14 pushbutton clock with a 4.7 kΩ resistor and 10 µF capacitor, and four active-high LED branches on the Q outputs. The schematic is `assets/ripple-counter-wiring.pdf`. The propagation-delay slide includes a slow-motion animation of the 3 → 4 transition. The 7476 pinout is in the appendix.

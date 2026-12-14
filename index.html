@@ -25,6 +25,7 @@
       <a href="#jk-bom">JK bill of materials</a>
       <p>Task 2</p>
       <a href="#counter">Counter operation</a>
+      <a href="#counter-timing">Adder and register timing</a>
       <a href="#counter-demo">Counter demonstration</a>
       <a href="#counter-solution">Counter wiring</a>
       <a href="#chip-selection">Logic-level compatibility</a>
@@ -158,6 +159,20 @@
         <div class="actions"><button class="button primary" id="counter-tick">Clock pulse</button><button class="button secondary" id="counter-reset">Reset</button></div>
       </div>
       <div class="split equal"><div class="panel"><h3>Register feedback</h3><p>Connect Q3–Q0 to the adder’s A inputs. Connect the four sum outputs to the corresponding register D inputs.</p></div><div class="panel"><h3>Increment configuration</h3><p>Use <strong>B = 0001 and CIN = 0</strong>, or <strong>B = 0000 and CIN = 1</strong>. Both yield Q + 1. The count wraps to 0000 after 1111.</p></div></div>
+    </section>
+
+    <section class="slide" id="counter-timing" aria-labelledby="counter-timing-title">
+      <p class="eyebrow">Task 2 · Animation</p><h2 id="counter-timing-title">Adder and register timing</h2>
+      <div class="video-frame wide">
+        <video controls playsinline preload="none" poster="assets/synchronous-counter-3-to-4-poster.jpg" aria-label="Slow-motion animation of the adder and register during the synchronous counter’s 3 to 4 transition" aria-describedby="counter-timing-note" src="assets/synchronous-counter-3-to-4.mp4"></video>
+        <div class="video-links"><a href="assets/synchronous-counter-3-to-4.mp4" download>Download the animation</a></div>
+      </div>
+      <ol class="steps" id="counter-timing-note">
+        <li>With the register at <code>0011</code> (3), the adder places <code>0100</code> (4) on the D inputs.</li>
+        <li>All four flip-flops sample their D inputs on the same rising edge. The register outputs settle at <code>0100</code>.</li>
+        <li>The adder uses the new register output to prepare <code>0101</code> (5). The register holds 4 until the next rising edge.</li>
+      </ol>
+      <p class="note">The animation stretches the clock-to-output and adder delays so each event is visible.</p>
     </section>
 
     <section class="slide" id="counter-demo" aria-labelledby="counter-demo-title">
@@ -309,9 +324,18 @@ void loop() {
 
     <section class="slide" id="ripple-timing" aria-labelledby="ripple-timing-title">
       <p class="eyebrow">Task 3 · Verification</p><h2 id="ripple-timing-title">Propagation delay</h2>
+      <div class="video-frame wide">
+        <video controls playsinline preload="none" poster="assets/ripple-counter-3-to-4-poster.jpg" aria-label="Slow-motion timing animation of the ripple counter changing from 3 to 4" aria-describedby="ripple-transition-note" src="assets/ripple-counter-3-to-4.mp4"></video>
+        <div class="video-links"><a href="assets/ripple-counter-3-to-4.mp4" download>Download the animation</a></div>
+      </div>
       <div class="split equal">
         <div class="panel"><h3>Count sequence</h3><p>Advance to the first all-off state and use it as count 0. Record Q3–Q0 after each transition settles. Verify one increment per press and rollover after 1111.</p><p class="ripple-sequence"><code>0000 → 0001 → 0010 → … → 1111 → 0000</code></p></div>
-        <div class="panel"><h3>Transition at 7 → 8</h3><p>Probe Q0–Q3 with a logic analyzer or oscilloscope. The idealized sequence below shows the brief intermediate states as the edge propagates through four stages.</p><p class="ripple-sequence"><code>0111 → 0110 → 0100 → 0000 → 1000</code></p></div>
+        <div class="panel">
+          <h3>Transition at 3 → 4</h3>
+          <p>The falling clock edge makes Q0 fall. Q0 clocks Q1, which also falls and clocks Q2. Q2 rises, so the final stage sees a rising edge and Q3 stays LOW.</p>
+          <p class="ripple-sequence"><code>0011 → 0010 → 0000 → 0100</code></p>
+          <p class="note" id="ripple-transition-note">The animation stretches the delays between transitions. Use a logic analyzer or oscilloscope to observe the brief intermediate states on the breadboard.</p>
+        </div>
       </div>
       <table><thead><tr><th>Clock distribution</th><th>Task 2 · Synchronous counter</th><th>Task 3 · Ripple counter</th></tr></thead><tbody><tr><td>Clock path</td><td>One clock net drives every register bit.</td><td>Each stage clocks the next stage.</td></tr><tr><td>Output timing</td><td>All bits sample on the same edge, then update after their clock-to-Q delays.</td><td>Multi-bit transitions accumulate propagation delay along the chain.</td></tr></tbody></table>
       <p class="note"><a href="https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters/">Reference on ripple-counter timing</a></p>
@@ -329,7 +353,7 @@ void loop() {
     <section class="slide" id="bench-check" aria-labelledby="check-title">
       <p class="eyebrow">Laboratory assessment</p><h2 id="check-title">Functional verification</h2>
       <p class="lead">Complete Task 1 and the verification for your chosen counter, Task 2 or Task 3.</p>
-      <div class="split equal"><div class="panel"><h3>Task 1 · JK flip-flop</h3><ol class="steps"><li>Verify D-latch transparency and state retention.</li><li>Verify that the master–slave D flip-flop captures D on a rising clock edge.</li><li>Demonstrate hold, reset, set, and one toggle per press.</li></ol></div><div class="panel"><h3>Task 2 · Counter</h3><ol class="steps"><li>Reset all four outputs to 0000.</li><li>Verify the sequence 0001, 0010, 0011, and 0100 on successive pulses.</li><li>Verify rollover at 1111.</li></ol></div><div class="panel"><h3>Task 3 · Ripple counter</h3><ol class="steps"><li>Verify the settled count sequence and rollover.</li><li>Identify the clock edge and intermediate states at 7 → 8.</li></ol></div></div>
+      <div class="split equal"><div class="panel"><h3>Task 1 · JK flip-flop</h3><ol class="steps"><li>Verify D-latch transparency and state retention.</li><li>Verify that the master–slave D flip-flop captures D on a rising clock edge.</li><li>Demonstrate hold, reset, set, and one toggle per press.</li></ol></div><div class="panel"><h3>Task 2 · Counter</h3><ol class="steps"><li>Reset all four outputs to 0000.</li><li>Verify the sequence 0001, 0010, 0011, and 0100 on successive pulses.</li><li>Verify rollover at 1111.</li></ol></div><div class="panel"><h3>Task 3 · Ripple counter</h3><ol class="steps"><li>Verify the settled count sequence and rollover.</li><li>Identify the active clock edge and intermediate states at 3 → 4. Explain why Q3 stays LOW.</li></ol></div></div>
       <p class="closing-question">Which circuit computes the next value, and which circuit decides when to store it?</p>
     </section>
     <section class="slide" id="jk-pinouts" aria-labelledby="jk-pinouts-title">
@@ -381,7 +405,7 @@ void loop() {
 
     <footer class="slide-footer" aria-label="Slide controls">
       <button class="button secondary" id="prev-slide">Previous</button>
-      <div class="progress"><span id="slide-count" aria-live="polite">1 / 25</span><progress id="slide-progress" max="25" value="1" aria-label="Deck progress"></progress></div>
+      <div class="progress"><span id="slide-count" aria-live="polite">1 / 26</span><progress id="slide-progress" max="26" value="1" aria-label="Deck progress"></progress></div>
       <button class="button primary" id="next-slide">Next</button>
     </footer>
   </main>

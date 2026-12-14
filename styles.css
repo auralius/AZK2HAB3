@@ -59,6 +59,7 @@ main{display:flex;min-height:100svh;flex-direction:column;min-width:0}
 .video-frame{background:#122c3d;border:1px solid #254659;border-radius:.9rem;overflow:hidden;min-width:0}
 .video-frame video{display:block;width:100%;aspect-ratio:4/3;max-height:55vh;min-height:240px;background:#102938;object-fit:contain}
 .video-frame.portrait video{aspect-ratio:4/5}
+.video-frame.wide video{aspect-ratio:16/9;max-height:none;min-height:0}
 .video-links{padding:.7rem .85rem;display:flex;gap:1rem;flex-wrap:wrap}
 .video-links a{font-size:.85rem;color:#adf1df}
 .state-row{display:flex;align-items:baseline;gap:.75rem;border-top:1px solid var(--line);padding:.65rem 0}
